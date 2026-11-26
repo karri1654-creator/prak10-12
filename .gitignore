@@ -26,9 +26,13 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# AI agents
+# Local tooling
 .agents/
 .claude/
+.cursor/
+.windsurf/
+.aider*
+.codex/
 junie/
 .junie/
 AGENTS.md
@@ -36,4 +40,5 @@ CLAUDE.md
 .mcp.json
 boost.json
 opencode.json
+copilot-instructions.md
 .npmrc
