@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Отчёт по практической работе: Laravel</title>
+    <style>
+        body {
+            font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+            line-height: 1.5;
+            color: #222;
+        }
+        h1, h2 {
+            color: #111;
+        }
+        pre {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.92em;
+        }
+        a {
+            color: #1665c0;
+        }
+    </style>
+</head>
+<body>
+<h1>Практическая работа по Laravel</h1>
+<p>Отчёт о выполненных шагах: установка Laravel через Composer, запуск локального сервера, изменение приветственной страницы и структура проекта.</p>
+
+<h2>1. Установка Laravel через Composer</h2>
+<p>Команда:</p>
+<pre><code>composer create-project laravel/laravel my-app</code></pre>
+<p>Вывод (сокращён):</p>
+<pre><code>Creating a "laravel/laravel" project at "./my-app"
+Installing laravel/laravel (v13.11.0)
+  - Downloading laravel/laravel (v13.11.0)
+  - Installing laravel/laravel (v13.11.0): Extracting archive
+Created project in ...\my-app
+
+Loading composer repositories with package information
+Writing lock file
+Installing dependencies from lock file (including require-dev)
+  - Installing laravel/framework (v13.44.1): Extracting archive
+  ... установлено 110 пакетов ...
+
+&gt; @php artisan key:generate --ansi
+ INFO  Application key set successfully.
+
+&gt; @php artisan migrate --graceful --ansi
+ INFO  Preparing database.
+ INFO  Running migrations.
+ 0001_01_01_000000_create_users_table .. DONE
+
+No security vulnerability advisories found.</code></pre>
+
+<h2>2. Запуск сервера (php artisan serve)</h2>
+<p>Стандартная команда (сервер поднимается на 127.0.0.1:8000):</p>
+<pre><code>php artisan serve</code></pre>
+<p>Фактический запуск с явными параметрами и его вывод:</p>
+<pre><code>php artisan serve --host=127.0.0.1 --port=8000
+
+ INFO  Server running on [http://127.0.0.1:8000].
+
+ Press Ctrl+C to stop the server</code></pre>
+
+<h2>3. Изменение welcome.blade.php</h2>
+<p>Первоначально файл содержал стандартный шаблон Laravel с логотипом и подключением Vite/Tailwind. На первом этапе он был заменён на простой HTML. Ниже приведена версия «до» последней правки и текущая версия «после».</p>
+
+<p>До:</p>
+<pre><code>&lt;!DOCTYPE html&gt;&lt;html lang="ru"&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Мой первый проект на Laravel&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;Привет! Это мой проект на Laravel.&lt;/h1&gt;
+&lt;p&gt;Создан через Composer, приветственная страница изменена.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
+
+<p>После:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Мой первый проект на Laravel&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Привет! Это мой проект на Laravel.&lt;/h1&gt;
+    &lt;p&gt;Создан через Composer, приветственная страница изменена.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h2>4. Структура проекта (маршруты, контроллеры, представления)</h2>
+<pre><code>my-app/
+├── app/
+│   └── Http/
+│       └── Controllers/
+│           └── Controller.php
+├── resources/
+│   └── views/
+│       └── welcome.blade.php
+└── routes/
+    ├── console.php
+    └── web.php</code></pre>
+
+<p>Содержимое <code>routes/web.php</code>:</p>
+<pre><code>&lt;?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});</code></pre>
+<p>Маршрут <code>/</code> возвращает представление <code>welcome</code>, которое находится в <code>resources/views/welcome.blade.php</code>. Файл <code>Controller.php</code> является базовым контроллером для будущих контроллеров приложения.</p>
+
+<h2>5. Ссылка на репозиторий</h2>
+<p><a href="https://github.com/karri1654-creator/prak10-12">https://github.com/karri1654-creator/prak10-12</a></p>
+
+</body>
+</html>
