@@ -25,3 +25,15 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# AI agents
+.agents/
+.claude/
+junie/
+.junie/
+AGENTS.md
+CLAUDE.md
+.mcp.json
+boost.json
+opencode.json
+.npmrc
