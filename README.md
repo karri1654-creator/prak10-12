@@ -56,3 +56,41 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Практическая работа №11
+
+Маршруты Практики 11 вынесены в файл `routes/prak11.php` и подключены в `routes/web.php` с префиксом `prak11`.
+
+| URL | Имя | Описание |
+|---|---|---|
+| `/prak11` | `prak11.home` | Главная страница практики |
+| `/prak11/about` | — | Страница «О проекте» |
+| `/prak11/catalog/{id}` | — | Карточка книги, числовой `id` |
+| `/prak11/hello/{name?}` | `prak11.hello` | Приветствие, необязательный параметр `name` |
+| `/prak11/posts/{post}/comments/{comment}` | — | Два параметра URL |
+| `/prak11/posts/{id}` | `prak11.posts.show` | Страница записи, числовой `id` |
+
+## Практическая работа №12 (Контроллеры)
+
+Контроллер: `app/Http/Controllers/Prak12/PageController.php`  
+Маршруты: `routes/prak12.php`, подключены в `routes/web.php` с префиксом `prak12`.
+
+| URL | Имя | Обработчик |
+|---|---|---|
+| `/prak12` | `prak12.home` | `Prak12\PageController@home` |
+| `/prak12/about` | — | `Prak12\PageController@about` |
+| `/prak12/catalog/{id}` | — | `Prak12\PageController@show` |
+| `/prak12/hello/{name?}` | `prak12.hello` | `Prak12\PageController@hello` |
+| `/prak12/posts/{post}/comments/{comment}` | — | `Prak12\PageController@comment` |
+| `/prak12/posts/{id}` | `prak12.posts.show` | `Prak12\PageController@postShow` |
+
+Вывод `php artisan route:list --path=prak12`:
+
+```text
+GET|HEAD  prak12 .............................................. prak12.home › Prak12\PageController@home
+GET|HEAD  prak12/about ........................................ Prak12\PageController@about
+GET|HEAD  prak12/catalog/{id} ................................. Prak12\PageController@show
+GET|HEAD  prak12/hello/{name?} .............................. prak12.hello › Prak12\PageController@hello
+GET|HEAD  prak12/posts/{post}/comments/{comment} .............. Prak12\PageController@comment
+GET|HEAD  prak12/posts/{id} ............................. prak12.posts.show › Prak12\PageController@postShow
+```
